@@ -13968,27 +13968,39 @@ function vceTree(){if(VCE_T)return VCE_T;const T={k:{},f:[],n:0};
  const c=n=>{let t=n.f.length;for(const k in n.k)t+=c(n.k[k]);return n.n=t};c(T);return VCE_T=T}
 const vceUrl=p=>VCE_BASE+p.split("/").map(encodeURIComponent).join("/");
 const vceSz=b=>b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
-const vceRow=(p,n,s)=>`<div class="vr" style="margin:5px 0 0 12px;font-size:calc(14px*var(--u-zoom,1));overflow-wrap:anywhere"><a class="vl" data-p="${esc(p)}" href="${esc(vceUrl(p))}" target="_blank" rel="noopener noreferrer">${esc(n)}</a> <span class="mut" style="font-size:calc(12px*var(--u-zoom,1))">${vceSz(s)}</span></div>`;
+const vceRow=(p,n,s)=>`<div class="vr" style="margin:5px 0 0 12px;font-size:calc(14px*var(--u-zoom,1));overflow-wrap:anywhere"><a class="vl" data-p="${esc(p)}" href="#">${esc(n)}</a> <span class="mut" style="font-size:calc(12px*var(--u-zoom,1))">${vceSz(s)}</span></div>`;
 
 function vceViewer(p,url){const cs=getComputedStyle(document.documentElement),g=k=>cs.getPropertyValue(k).trim();
- const name=p.split("/").pop(),ext=(name.split(".").pop()||"").toLowerCase();
+ const name=p.split("/").pop(),ext=(name.split(".").pop()||"").toLowerCase(),isPdf=ext==="pdf";
  const ic=document.querySelector('link[rel="icon"]'),icon=ic?ic.href:"";
- let src="",msg="";
- if(["pdf","txt","png","jpg","jpeg","gif","svg"].includes(ext))src=url;
- else if(["doc","docx","ppt","pptx","xls","xlsx"].includes(ext))src="https://view.officeapps.live.com/op/embed.aspx?src="+encodeURIComponent(url);
- else msg="This file type cannot be previewed in the browser. Use Download to save it.";
  const E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
- return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(name)} - TheMossHead's Academics</title>${icon?`<link rel="icon" href="${E(icon)}">`:""}<style>
-:root{--bg:${g("--bg")||"#f1f4f3"};--fg:${g("--fg")||"#15201e"};--mut:${g("--mut")||"#56655f"};--line:${g("--line")||"#d6dedb"};--card:${g("--card")||"#fff"};--acc:${g("--acc")||"#0b6b5d"};--accfg:${g("--accfg")||"#fff"};color-scheme:${cs.colorScheme||"light"}}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}
-.brand{font-weight:800;color:var(--acc);letter-spacing:-.01em;font-size:18px}.fn{color:var(--mut);flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.btn{background:var(--acc);color:var(--accfg);border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}.btn.o{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-iframe{flex:1;width:100%;border:0;background:#fff}.m{padding:40px 16px;text-align:center;color:var(--mut)}
-</style></head><body><header><span class="brand">TheMossHead's Academics</span><span class="fn">${E(name)}</span><a class="btn o" href="${E(url)}" target="_blank" rel="noopener">Open raw file</a><button class="btn" id="dl">Download</button></header>
-${src?`<iframe src="${E(src)}" title="${E(name)}"></iframe>`:`<div class="m">${msg}</div>`}
-<script>document.getElementById("dl").onclick=async function(){var b=this,t=b.textContent;b.textContent="Downloading...";try{var r=await fetch(${JSON.stringify(url)});if(!r.ok)throw 0;var bl=await r.blob(),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=${JSON.stringify(name)};document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){window.open(${JSON.stringify(url)},"_blank")}b.textContent=t};<\/script></body></html>`}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.vl");if(!a)return;e.preventDefault();const p=a.dataset.p,w=window.open("","_blank");if(!w){window.open(a.href,"_blank");return}w.document.open();w.document.write(vceViewer(p,a.href));w.document.close()});
+ const css=':root{--bg:'+(g("--bg")||"#f1f4f3")+';--fg:'+(g("--fg")||"#15201e")+';--mut:'+(g("--mut")||"#56655f")+';--line:'+(g("--line")||"#d6dedb")+';--card:'+(g("--card")||"#fff")+';--acc:'+(g("--acc")||"#0b6b5d")+';--accfg:'+(g("--accfg")||"#fff")+';color-scheme:'+(cs.colorScheme||"light")+'}'
+ +'*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}'
+ +'header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}'
+ +'.brand{font-weight:800;color:var(--acc);letter-spacing:-.01em;font-size:18px}.fn{color:var(--mut);flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'.btn{background:var(--acc);color:var(--accfg);border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}.btn:disabled{opacity:.5}'
+ +'#pg{padding:10px}#pg canvas{display:block;margin:0 auto 10px;background:#fff;max-width:100%}.m{padding:40px 16px;text-align:center;color:var(--mut)}'
+ +'@media print{header,.m{display:none!important}body{background:#fff}#pg{padding:0}#pg canvas{width:100%!important;height:auto!important;page-break-inside:avoid;margin:0}}';
+ const js='(function(){var URLX='+JSON.stringify(url)+',NAME='+JSON.stringify(name)+',ISPDF='+(isPdf?"true":"false")+',CODE='+JSON.stringify(DL_CODE)+';'
+ +'function gate(fn){var c=prompt("Enter the code to continue:");if(c===null)return;if(c!==CODE){alert("Wrong code.");return}fn()}'
+ +'var buf=null,st=document.getElementById("st"),box=document.getElementById("pg");'
+ +'function save(b){var u=URL.createObjectURL(new Blob([b])),a=document.createElement("a");a.href=u;a.download=NAME;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}'
+ +'document.getElementById("dl").onclick=function(){gate(async function(){var b=document.getElementById("dl"),t=b.textContent;b.textContent="Downloading...";try{if(!buf){var r=await fetch(URLX);if(!r.ok)throw 0;buf=await r.arrayBuffer()}save(buf)}catch(e){alert("The download could not be completed. Check your connection and try again.")}b.textContent=t})};'
+ +'var pr=document.getElementById("pr");if(pr)pr.onclick=function(){gate(function(){window.print()})};'
+ +'if(!ISPDF)return;'
+ +'var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";'
+ +'s.onerror=function(){st.textContent="The viewer library is blocked on this network. Use Download (code needed)."};'
+ +'s.onload=async function(){try{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";'
+ +'var r=await fetch(URLX);if(!r.ok)throw new Error("HTTP "+r.status);buf=await r.arrayBuffer();var pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;'
+ +'st.textContent=pdf.numPages+" page"+(pdf.numPages===1?"":"s");if(pr)pr.disabled=false;'
+ +'var W=Math.min(document.documentElement.clientWidth-20,900),dpr=Math.min(window.devicePixelRatio||1,2),ph=[];'
+ +'for(var n=1;n<=pdf.numPages;n++){var pg=await pdf.getPage(n),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:W/v0.width*dpr}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;c.style.width=(v.width/dpr)+"px";c.style.height=(v.height/dpr)+"px";box.appendChild(c);ph.push([pg,v,c])}'
+ +'var done={};function draw(k){if(done[k])return;done[k]=1;ph[k][0].render({canvasContext:ph[k][2].getContext("2d"),viewport:ph[k][1]})}'
+ +'if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){for(var k=0;k<ph.length;k++)if(ph[k][2]===en.target)draw(k)}})},{rootMargin:"600px"});ph.forEach(function(q){io.observe(q[2])})}else ph.forEach(function(_,k){draw(k)})'
+ +'}catch(e){st.textContent="Could not show this file here ("+e.message+"). Use Download (code needed)."}};document.head.appendChild(s)})();';
+ const body=isPdf?'<div id="pg"></div>':'<div class="m">This file type cannot be shown in the browser. Use Download to save it (a code is needed).</div>';
+ return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(name)+" - TheMossHead's Academics</title>"+(icon?'<link rel="icon" href="'+E(icon)+'">':"")+'<style>'+css+'</style></head><body><header><span class="brand">TheMossHead\'s Academics</span><span class="fn">'+E(name)+'</span><span id="st" style="color:var(--mut);font-size:13px">'+(isPdf?"Loading...":"")+'</span>'+(isPdf?'<button class="btn" id="pr" disabled>Print</button>':'')+'<button class="btn" id="dl">Download</button></header>'+body+'<script>'+js+'<\/script></body></html>'}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.vl");if(!a)return;e.preventDefault();const p=a.dataset.p,w=window.open("","_blank");if(!w){alert("The file could not open in a new tab. Allow pop-ups for this site and try again.");return}w.document.open();w.document.write(vceViewer(p,vceUrl(p)));w.document.close()});
 function vceKids(n,pre){const ks=Object.keys(n.k);const yr=ks.length&&ks.every(k=>/^\d{4}$/.test(k));
  ks.sort((a,b)=>yr?b.localeCompare(a):vceLab(a,pre.split("/").length-1).localeCompare(vceLab(b,pre.split("/").length-1),undefined,{numeric:true,sensitivity:"base"}));
  const d=pre.split("/").length-1;
@@ -19159,9 +19171,9 @@ function acTick(){let el=document.getElementById("gtimer");const show=false&&AC.
  if(!el){el=document.createElement("div");el.id="gtimer";el.setAttribute("role","timer");el.title="Guest time left. Log in or sign up to keep your progress.";document.body.appendChild(el)}
  const m=Math.floor(left/60000),sec=Math.floor(left/1000)%60;el.textContent="Guest "+m+":"+String(sec).padStart(2,"0");el.classList.toggle("low",left<60000)}
 setInterval(acTick,1000);
-function acGate(){if(AC.show==="in"&&AC.user&&!AC.choice&&!AC.unver)AC.show=false;if(AC.show&&AC.on&&location.protocol!=="file:"&&!AC.sdkErr)return true;if(AC.on&&!AC.ready&&!AC.sdkErr&&!AC.guest&&AC.hint)return false;return AC.on&&!AC.guest&&location.protocol!=="file:"&&!AC.sdkErr&&(!AC.known||!AC.user||!!AC.choice||!!AC.unver)}
+function acGate(){if(AC.show==="in"&&AC.user&&!AC.choice&&!AC.unver)AC.show=false;if(AC.show)return true;if(AC.on&&!AC.ready&&!AC.sdkErr&&!AC.guest&&AC.hint)return false;return AC.on&&!AC.guest&&location.protocol!=="file:"&&!AC.sdkErr&&(!AC.known||!AC.user||!!AC.choice||!!AC.unver)}
 function acRender(){if(typeof render!=="function")return;const y=window.scrollY;render();window.scrollTo(0,y)}
-function viewGate(){const body=!AC.known?`<section class="eb"><div class="eb-card"><p class="eb-note">Loading...</p></div></section>`:viewAcct();
+function viewGate(){const off=AC.show&&(location.protocol==="file:"||!AC.on||AC.sdkErr);const body=off?`<section class="eb"><div class="eb-card"><button class="lnk" data-ac="back">&larr; Back</button><b>Sign-in is not available here</b><p class="eb-note">Logging in and signing up only work on the website, not in a downloaded copy of the page (or when the connection is blocked). Open <a href="https://jacob-hiltz.github.io/TheMossHead-s-Academics/" target="_blank" rel="noopener noreferrer">https://jacob-hiltz.github.io/TheMossHead-s-Academics/</a> to log in or sign up.</p></div></section>`:!AC.known?`<section class="eb"><div class="eb-card"><p class="eb-note">Loading...</p></div></section>`:viewAcct();
  return `<div class="gate"><aside class="gate-form">${body}</aside>${acLegalOv()}<h1 class="gate-big" aria-label="TheMossHead's Academics"><span aria-hidden="true">The<br>Moss<br>Head's<br>Academics</span></h1></div>`}
 function acRefresh(){if(acGate()||(typeof tab!=="undefined"&&tab==="acct")){const a=document.activeElement;if(a&&a.dataset&&a.dataset.ac&&/INPUT/.test(a.tagName))return acPaint();const y=window.scrollY;render();window.scrollTo(0,y)}}
 function acPaint(){const m=document.getElementById("acmsg");if(m)m.textContent=AC.err||AC.msg}
@@ -19289,8 +19301,11 @@ ${H("Contact")}
 ${P(`Questions about these terms can be raised through Requests page.`)}
 </div></section>`}
 
-const APP_VER=217;
+const APP_VER=220;
 const APP_LOG=[
+[220,"2026-11-25 13:20","Closed the loophole in the code check: a VCE file can no longer fall back to opening its direct link. If a download fails, the page now says so and nothing opens. The links in the VCE library no longer carry the file address, so open in new tab or copy link do not reveal it, and a blocked pop-up shows a message instead of opening the file."],
+[219,"2026-11-25 13:00","Downloading or printing any file now needs the same access code, everywhere: the Year 10 originals and every VCE library file. VCE PDFs now show inside the branded page with no browser download or print toolbar, and the Open raw file button is gone. Word, PowerPoint, Excel and zip files only offer a code-protected Download."],
+[218,"2026-11-25 07:40","Log in and Sign up now always show at the top right when you are not signed in, including in a downloaded copy of the page. In a downloaded copy (where sign-in cannot work) they open a short page with a Back button and the website link, instead of being hidden."],
 [217,"2026-11-25 07:30","Log in and Sign up are back at the top right, and now open the full-screen sign-in page (the big title and the form on the side), not the old in-app account page. The Account button for signed-in people and the Requests page use the same screen, with a Back button to return to where you were. The old account page is no longer reachable."],
 [216,"2026-11-24 20:30","Renamed the Notice board to Requests everywhere it appears (the Start tile, the page title, the help page, and the Privacy Policy and Terms). Older entries in this history keep the old name because that is what it was called at the time."],
 [215,"2026-11-24 19:00","Notice board now needs an account: without one it shows Log in and Sign up buttons instead of the form. Every request is sent with the email of the account that posted it, so the owner can see who sent it; the board and the Privacy Policy say so plainly. The old line saying nobody can see who sent a request was removed because it is no longer true."],
@@ -19785,7 +19800,7 @@ function viewCentral(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr
  const B=(v,t,d,pri)=>`<button class="ch-btn${pri?" pri":""}" data-act="tab" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
  return `<section class="ch"><div class="ch-hero"><h1>TheMossHead's Academics</h1><p>${gr}.</p></div><div class="ch-grid">${B("start","Start","Year levels or Resources",1)}${B("set","Settings","Theme, text size and backup")}${B("board","Notice board","Send a request or message")}${B("help","How it works","A quick guide")}${B("legal","Privacy &amp; Terms","How your information is used")}${B("log","Version history","What has changed, and when")}</div></section>`}
 function render(){const a=$("#app");if(!a)return;if(typeof acGate==="function"&&acGate()){a.classList.add("gated");a.innerHTML=viewGate();return}a.classList.remove("gated");
- const acctBtns=typeof AC==="undefined"?"":(AC.ready&&AC.user)?`<div class="hdr-acct" role="group" aria-label="Account"><button class="sm ghost" data-ac="goacct">Account</button></div>`:(AC.on&&location.protocol!=="file:"&&!AC.sdkErr)?`<div class="hdr-acct" role="group" aria-label="Account"><button class="sm ghost" data-ac="goin">Log in</button><button class="sm pri" data-ac="goup">Sign up</button></div>`:"";
+ const acctBtns=typeof AC==="undefined"?"":(AC.ready&&AC.user)?`<div class="hdr-acct" role="group" aria-label="Account"><button class="sm ghost" data-ac="goacct">Account</button></div>`:`<div class="hdr-acct" role="group" aria-label="Account"><button class="sm ghost" data-ac="goin">Log in</button><button class="sm pri" data-ac="goup">Sign up</button></div>`;
  if(tab==="start"){a.innerHTML=acctBtns+viewStart();try{uiAfterRender()}catch(e){}return}
  if(tab==="resx"){a.innerHTML=acctBtns+`<div class="ch" style="padding-bottom:0;gap:0"><nav class="tabs"><button data-act="tab" data-v="start">&lsaquo; Start</button></nav></div>`+(typeof viewResx==="function"?viewResx():"");try{uiAfterRender()}catch(e){}return}
  if(tab==="ch"||tab==="yrs"){a.innerHTML=acctBtns+(tab==="yrs"?`<div class="ch" style="padding-bottom:0;gap:0"><nav class="tabs"><button data-act="tab" data-v="start">&lsaquo; Start</button></nav></div>`+viewYears():viewCentral());try{uiAfterRender()}catch(e){}return}
@@ -20061,7 +20076,8 @@ function viewTests(){const T=(S.tests||[]).slice().reverse();const by={};for(con
  <div class="card"><h3 style="margin:0 0 8px">Your saved attempts</h3>${T.length?T.slice(0,15).map(x=>`<div class="row" style="justify-content:space-between;margin:4px 0"><span style="font-size:calc(14px*var(--u-zoom,1))">${esc(x.title)}</span><b>${x.score}/${x.max} (${x.pct}%)</b></div>`).join(""):'<p class="mut" style="margin:0">None yet. After a test, press "Save this attempt" in the Test Centre and it shows here.</p>'}</div>`}
 
 function loadPdfJs(){return window.__pdfp||(window.__pdfp=new Promise((res,rej)=>{if(window.pdfjsLib)return res(window.pdfjsLib);const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";res(pdfjsLib)};s.onerror=()=>rej(new Error("viewer library blocked"));document.head.appendChild(s)}))}
-function pdfGate(action){const c=window.prompt("Enter the code to continue:");if(c===null)return;if(c!=="2022"){alert("Wrong code.");return}action()}
+const DL_CODE="2222";
+function pdfGate(action){const c=window.prompt("Enter the code to continue:");if(c===null)return;if(c!==DL_CODE){alert("Wrong code.");return}action()}
 function origPrintCss(){if(document.getElementById("orig-print-css"))return;const st=document.createElement("style");st.id="orig-print-css";st.textContent="@media print{body>*:not(.orig-ov){display:none!important}.orig-ov{position:static!important;background:#fff!important}.orig-ov canvas{width:100%!important;height:auto!important;page-break-inside:avoid}.orig-ov #ovbar{display:none!important}}";document.head.appendChild(st)}
 function openOrig(e,id){e.preventDefault();const a=e.currentTarget,old=a.textContent;a.textContent="opening...";origPrintCss();
  const ov=document.createElement("div");ov.className="orig-ov";ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#222;overflow:auto;-webkit-overflow-scrolling:touch";
