@@ -481,6 +481,23 @@ html.fz-on,html.fz-on body{overflow:hidden}
 .ch-btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
 .ch-btn.pri span{color:var(--accfg)}
 .ch-btn:hover{border-color:var(--acc)}
+/* ===== Notes (v221) ===== */
+body.nt-on{background-image:linear-gradient(165deg,color-mix(in srgb,var(--acc) 25%,var(--bg)),var(--bg) 75%);background-attachment:fixed}
+body.nt-on #app{max-width:none!important;padding:0 12px!important;margin:0!important}
+.nt-wrap{margin:0;padding:10px 0 0}
+.nt-back{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font:600 14px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;margin:0 0 10px 0;height:36px}
+.nt-book{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 150px);min-height:420px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);width:100%;margin:0}
+.nt-pg{min-height:0;display:flex;flex-direction:column;gap:6px;padding:18px 26px 12px}
+.nt-pg.l{padding-right:34px;background:var(--card)}.nt-pg.r{padding-left:34px;background:var(--soft);border-left:1px solid var(--line)}
+.nt-t{width:100%;border:0;background:transparent;outline:none;color:var(--acc);font:800 30px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;padding:0}
+.nt-b{flex:1;min-height:0;width:100%;border:0;outline:none;resize:none;background:transparent;color:var(--fg);background-image:repeating-linear-gradient(transparent,transparent 29px,var(--line) 29px,var(--line) 30px);background-attachment:local;font:500 24px/30px Caveat,"Segoe Script",cursive;padding:0}
+.nt-foot{display:flex;align-items:center;gap:10px;min-height:42px}
+.nt-num{flex:1;text-align:center;color:var(--mut);font-size:13px}
+.nt-flip{background:var(--acc);color:var(--accfg);border:0;border-radius:999px;width:40px;height:40px;font-size:20px;font-weight:800;line-height:1;cursor:pointer}
+.nt-flip:disabled{opacity:.25;cursor:default}
+.nt-sp{width:40px}
+@media(max-width:700px){.nt-book{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.nt-pg{padding:10px 16px}.nt-t{font-size:24px}.nt-b{font-size:21px;line-height:30px}}
+
 .ch-v{margin:0;font-size:calc(13px*var(--u-zoom,1));color:var(--mut)}
 .ch-nav{margin-bottom:6px}
 .uiseg{display:flex;flex-wrap:wrap;gap:6px}
@@ -19301,8 +19318,11 @@ ${H("Contact")}
 ${P(`Questions about these terms can be raised through Requests page.`)}
 </div></section>`}
 
-const APP_VER=220;
+const APP_VER=223;
 const APP_LOG=[
+[223,"2026-12-01 10:00","Notes goes back to the handwriting look (Caveat) for your writing, with the page titles in Bricolage Grotesque. This is the one place that does not follow the font set chosen in Settings."],
+[222,"2026-12-01 09:55","Notes now uses the app's own fonts, so it follows the font set chosen in Settings: your writing is in the body font and the page titles are in the heading font. The handwriting font was removed. The Notes book now fills the screen, with the page as the main thing: no large heading, only a small Start button."],
+[221,"2026-12-01 09:45","New Notes page on the Start screen, next to Year levels and Resources. It is a two-page book: write a title and your own text on each page, and turn pages with the arrows at the bottom left and right. A page you leave completely empty is removed when you turn away from it. The page colours follow your chosen theme. Your notes are saved only in this browser on this device."],
 [220,"2026-11-25 13:20","Closed the loophole in the code check: a VCE file can no longer fall back to opening its direct link. If a download fails, the page now says so and nothing opens. The links in the VCE library no longer carry the file address, so open in new tab or copy link do not reveal it, and a blocked pop-up shows a message instead of opening the file."],
 [219,"2026-11-25 13:00","Downloading or printing any file now needs the same access code, everywhere: the Year 10 originals and every VCE library file. VCE PDFs now show inside the branded page with no browser download or print toolbar, and the Open raw file button is gone. Word, PowerPoint, Excel and zip files only offer a code-protected Download."],
 [218,"2026-11-25 07:40","Log in and Sign up now always show at the top right when you are not signed in, including in a downloaded copy of the page. In a downloaded copy (where sign-in cannot work) they open a short page with a Back button and the website link, instead of being hidden."],
@@ -19795,13 +19815,33 @@ function viewYears(){const Y=[7,8,9,10,11,12].map(n=>(n===10||n===11||n===12)?`<
  return `<section class="ch"><div class="ch-hero"><h1>Choose a year level</h1></div><div class="ch-grid">${Y}</div></section>`}
 function viewY12(){const C=[["eb","#d99a8a","Latin Units 3/4","Reading, translation, scansion, papers and flashcards"],["l34","#d9b36a","Legal Studies Units 3/4","Study pages and practice questions with model answers"]];
  return `<nav class="tabs" role="tablist"><button role="tab" aria-selected="true">Subjects</button></nav><section class="sj"><h2 class="sj-h">Pick a subject</h2><div class="sj-grid">${C.map(c=>`<button class="sj-card" style="--c:${c[1]}" data-act="tab" data-v="${c[0]}"><i></i><b>${c[2]}</b><span>Year 12</span><em>${c[3]}</em></button>`).join("")}</div></section>`}
-function viewStart(){return `<div class="ch" style="padding-bottom:0;gap:0"><nav class="tabs"><button data-act="tab" data-v="ch">&lsaquo; Home</button></nav></div><section class="ch"><div class="ch-hero"><h1>Start</h1><p>What would you like to open?</p></div><div class="ch-grid"><button class="ch-btn pri" data-act="tab" data-v="yrs"><b>Year levels</b><span>Years 10, 11 and 12: subjects, exams and practice</span></button><button class="ch-btn" data-act="tab" data-v="resx"><b>Resources</b><span>Everything supplied by you or added by Claude</span></button></div></section>`}
+function viewStart(){return `<div class="ch" style="padding-bottom:0;gap:0"><nav class="tabs"><button data-act="tab" data-v="ch">&lsaquo; Home</button></nav></div><section class="ch"><div class="ch-hero"><h1>Start</h1><p>What would you like to open?</p></div><div class="ch-grid"><button class="ch-btn pri" data-act="tab" data-v="yrs"><b>Year levels</b><span>Years 10, 11 and 12: subjects, exams and practice</span></button><button class="ch-btn" data-act="tab" data-v="resx"><b>Resources</b><span>Everything supplied by you or added by Claude</span></button><button class="ch-btn" data-act="tab" data-v="notes"><b>Notes</b><span>A book to write your own things in</span></button></div></section>`}
 function viewCentral(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
  const B=(v,t,d,pri)=>`<button class="ch-btn${pri?" pri":""}" data-act="tab" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
  return `<section class="ch"><div class="ch-hero"><h1>TheMossHead's Academics</h1><p>${gr}.</p></div><div class="ch-grid">${B("start","Start","Year levels or Resources",1)}${B("set","Settings","Theme, text size and backup")}${B("board","Notice board","Send a request or message")}${B("help","How it works","A quick guide")}${B("legal","Privacy &amp; Terms","How your information is used")}${B("log","Version history","What has changed, and when")}</div></section>`}
-function render(){const a=$("#app");if(!a)return;if(typeof acGate==="function"&&acGate()){a.classList.add("gated");a.innerHTML=viewGate();return}a.classList.remove("gated");
+
+/* ===== Notes (v221): a two-page book saved on this device. Empty pages remove themselves when you turn away. ===== */
+const NT_KEY="msa_notes_v1";let NT={pages:[],i:0};
+function ntBlank(){return{title:"",body:""}}
+function ntEmpty(p){return!p.title.trim()&&!p.body.trim()}
+function ntLoad(){try{const j=JSON.parse(localStorage.getItem(NT_KEY));if(j&&Array.isArray(j.pages)){NT.pages=j.pages.filter(p=>p&&typeof p.title==="string"&&typeof p.body==="string");NT.i=typeof j.i==="number"&&j.i>=0?j.i:0}}catch(e){}
+ if(!NT.pages.length)NT.pages=[{title:"My first page",body:"Write anything here. Use the arrows at the bottom to turn the page. A page you leave empty is removed when you turn away from it."},ntBlank()];ntFix()}
+function ntFix(){if(NT.i<0)NT.i=0;while(NT.pages.length<NT.i+2)NT.pages.push(ntBlank())}
+function ntSave(){try{localStorage.setItem(NT_KEY,JSON.stringify(NT))}catch(e){}}
+function viewNotes(){return`<div class="nt-wrap"><button class="nt-back" data-act="tab" data-v="start" type="button">&lsaquo; Start</button><div class="nt-book" id="ntbook"><div class="nt-pg l"><input class="nt-t" id="nttl" placeholder="Title" aria-label="Left page title"><textarea class="nt-b" id="ntbl" placeholder="Write here..." aria-label="Left page"></textarea><div class="nt-foot"><button class="nt-flip" id="ntprev" type="button" aria-label="Previous pages">&#8249;</button><span class="nt-num" id="ntnl"></span><span class="nt-sp"></span></div></div><div class="nt-pg r"><input class="nt-t" id="nttr" placeholder="Title" aria-label="Right page title"><textarea class="nt-b" id="ntbr" placeholder="Write here..." aria-label="Right page"></textarea><div class="nt-foot"><span class="nt-sp"></span><span class="nt-num" id="ntnr"></span><button class="nt-flip" id="ntnext" type="button" aria-label="Next pages">&#8250;</button></div></div></div></div>`}
+function ntFit(){const b=document.getElementById("ntbook"),w=b&&b.parentNode;if(!b)return;const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;b.style.height=Math.max(420,window.innerHeight/z-130)+"px"}
+function ntShow(){ntFix();const i=NT.i,L=NT.pages[i],R=NT.pages[i+1],g=x=>document.getElementById(x);
+ g("nttl").value=L.title;g("ntbl").value=L.body;g("nttr").value=R.title;g("ntbr").value=R.body;g("ntnl").textContent=i+1;g("ntnr").textContent=i+2;g("ntprev").disabled=i<=0}
+function ntTurn(d){const i=NT.i,drop={};let rem=0;[i,i+1].forEach(x=>{if(NT.pages[x]&&ntEmpty(NT.pages[x])){drop[x]=1;rem++}});
+ NT.pages=NT.pages.filter((p,x)=>!drop[x]);NT.i=d>0?i+2-rem:i-2;if(NT.i<0){NT.pages.unshift(ntBlank());NT.i=0}ntFix();ntSave();ntShow()}
+function notesInit(){if(!document.getElementById("nt-font")){const l=document.createElement("link");l.id="nt-font";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap";document.head.appendChild(l)}
+ ntLoad();ntShow();ntFit();if(!window.ntRz){window.ntRz=1;window.addEventListener("resize",()=>{try{ntFit()}catch(e){}})}const g=x=>document.getElementById(x);
+ g("ntprev").onclick=()=>ntTurn(-1);g("ntnext").onclick=()=>ntTurn(1);
+ [["nttl","ntbl",0],["nttr","ntbr",1]].forEach(a=>{g(a[0]).oninput=function(){NT.pages[NT.i+a[2]].title=this.value;ntSave()};g(a[1]).oninput=function(){NT.pages[NT.i+a[2]].body=this.value;ntSave()}})}
+function render(){const a=$("#app");if(!a)return;document.body.classList.toggle("nt-on",tab==="notes");if(typeof acGate==="function"&&acGate()){a.classList.add("gated");a.innerHTML=viewGate();return}a.classList.remove("gated");
  const acctBtns=typeof AC==="undefined"?"":(AC.ready&&AC.user)?`<div class="hdr-acct" role="group" aria-label="Account"><button class="sm ghost" data-ac="goacct">Account</button></div>`:`<div class="hdr-acct" role="group" aria-label="Account"><button class="sm ghost" data-ac="goin">Log in</button><button class="sm pri" data-ac="goup">Sign up</button></div>`;
  if(tab==="start"){a.innerHTML=acctBtns+viewStart();try{uiAfterRender()}catch(e){}return}
+ if(tab==="notes"){a.innerHTML=acctBtns+viewNotes();try{notesInit()}catch(e){}try{uiAfterRender()}catch(e){}return}
  if(tab==="resx"){a.innerHTML=acctBtns+`<div class="ch" style="padding-bottom:0;gap:0"><nav class="tabs"><button data-act="tab" data-v="start">&lsaquo; Start</button></nav></div>`+(typeof viewResx==="function"?viewResx():"");try{uiAfterRender()}catch(e){}return}
  if(tab==="ch"||tab==="yrs"){a.innerHTML=acctBtns+(tab==="yrs"?`<div class="ch" style="padding-bottom:0;gap:0"><nav class="tabs"><button data-act="tab" data-v="start">&lsaquo; Start</button></nav></div>`+viewYears():viewCentral());try{uiAfterRender()}catch(e){}return}
  if(tab==="y12"){tab="subjects";curSub=null}
